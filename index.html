@@ -19,7 +19,7 @@
          ระหว่างที่คนพิมพ์รหัสพนักงาน เครื่องก็ตื่นไปแล้ว -->
     <script>
         // Keep the version available even if a later, large script has a syntax error.
-        window.__PRO_SCANNER_APP_VERSION = '1.9.37-free';
+        window.__PRO_SCANNER_APP_VERSION = '1.9.38-free';
         window.__proScannerSyntaxErrorsReported = new WeakSet();
         (function installEarlySyntaxErrorCapture() {
             const queueKey = 'proScannerDebugQueue:v1';
@@ -6515,16 +6515,23 @@
                 const details = branchCompletenessWarnings.map(item => {
                     const wave = String(item.wave || item.wave_no || '-');
                     const missing = Array.isArray(item.missing) ? item.missing : [];
-                    const counts = Number.isFinite(Number(item.actual)) && Number.isFinite(Number(item.expected))
-                        ? `มีข้อมูล ${Number(item.actual)} / คาดหวัง ${Number(item.expected)} สาขา\n`
-                        : '';
-                    return `Wave ${wave}: ขาด ${missing.length} สาขา\n${counts}${missing.join(', ')}`;
+                    const rawDetails = Array.isArray(item.missing_branches) ? item.missing_branches : [];
+                    const labels = rawDetails.length
+                        ? rawDetails.map(branch => {
+                            const code = String(branch && branch.code || '').trim();
+                            const name = normalizeBranchDisplayName(branch && branch.name, code);
+                            return name ? `${code} — ${name}` : code;
+                        }).filter(Boolean)
+                        : missing.map(branch => String(branch || '').trim()).filter(Boolean);
+                    const bookingPrefix = !currentLookupIsWaveOnly && currentBookingNo
+                        ? `Booking ${currentBookingNo} · ` : '';
+                    return `${bookingPrefix}Wave ${wave} · ขาด ${missing.length} สาขา\n${labels.join(', ') || 'ไม่พบรหัสสาขา'}`;
                 }).join('\n\n');
                 const message = document.getElementById('genericConfirmMessage');
                 if (message) message.classList.add('max-h-[55vh]', 'overflow-y-auto', 'text-left');
                 showConfirm(
                     '⚠️ รายการสาขาใน Wave ไม่ครบ',
-                    `Wave_Monitoring ระบุสาขาเหล่านี้ไว้ แต่ไม่พบในข้อมูล Member Data ณ เวลาที่โหลด อาจยังไม่ได้ลงข้อมูลหรือถูกตัดออกจาก Wave แล้ว กรุณาตรวจสอบก่อนพิมพ์\n\n${details}\n\nต้องการพิมพ์เอกสารต่อหรือไม่?`,
+                    `ยังไม่พบสาขาเหล่านี้ในข้อมูลที่โหลด\n\n${details}\n\nตรวจสอบก่อนพิมพ์ หรือพิมพ์ต่อ`,
                     'พิมพ์ต่อ',
                     () => printCurrentDocument(true, splitWarningAcknowledged)
                 );
