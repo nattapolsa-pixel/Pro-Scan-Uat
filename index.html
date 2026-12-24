@@ -8,9 +8,9 @@
 
     <!-- DNS + TLS handshake ไป Render/Apps Script/CDN โลโก้ ใช้เวลาหลายร้อย ms บนมือถือ
          preconnect ทำให้ handshake เกิดพร้อมกับที่หน้าเว็บกำลังโหลด ไม่ใช่หลังกดค้นหา -->
-    <link rel="preconnect" href="https://backed-api-scan-uat-production.up.railway.app" crossorigin>
+    <link rel="preconnect" href="https://retain-hired-virtue-mostly.trycloudflare.com" crossorigin>
     <link rel="preconnect" href="https://script.google.com" crossorigin>
-    <link rel="dns-prefetch" href="https://backed-api-scan-uat-production.up.railway.app">
+    <link rel="dns-prefetch" href="https://retain-hired-virtue-mostly.trycloudflare.com">
     <link rel="dns-prefetch" href="https://i.postimg.cc">
 
     <link rel="stylesheet" href="./tailwind.min.css">
@@ -23,7 +23,7 @@
         window.__proScannerSyntaxErrorsReported = new WeakSet();
         (function installEarlySyntaxErrorCapture() {
             const queueKey = 'proScannerDebugQueue:v1';
-            const endpoint = 'https://backed-api-scan-uat-production.up.railway.app/api/client-error';
+            const endpoint = 'https://retain-hired-virtue-mostly.trycloudflare.com/api/client-error';
             function sendQueuedSyntaxError() {
                 let queue = [];
                 try { queue = JSON.parse(localStorage.getItem(queueKey) || '[]'); } catch (e) { }
@@ -72,7 +72,7 @@
         // ที่ไม่ส่ง RST) ensureBackendReady() ที่ await ค่านี้จะค้างจนถึง timeout ของเบราว์เซอร์
         // (Android Chrome ~5 นาที) โดยที่ timeout 60/90 วิ ของหน้าค้นหาไม่ได้เริ่มนับเลย
         window.__earlyWake = Promise.race([
-            fetch('https://backed-api-scan-uat-production.up.railway.app/api/health', {
+            fetch('https://retain-hired-virtue-mostly.trycloudflare.com/api/health', {
                 cache: 'no-store', mode: 'cors', keepalive: true
             }).then(r => r.ok).catch(() => false),
             new Promise(resolve => setTimeout(() => resolve(false), 8000))
@@ -1876,7 +1876,7 @@
     <script>
         // เวอร์ชัน Frontend แยกจาก API เพื่อให้บันทึกการใช้งานระบุรุ่นของแต่ละฝั่งได้
         const APP_VERSION = window.__PRO_SCANNER_APP_VERSION;
-        const backendApiUrl = 'https://backed-api-scan-uat-production.up.railway.app';
+        const backendApiUrl = 'https://retain-hired-virtue-mostly.trycloudflare.com';
         // ⚠️ ต้องตรงกับ SCAN_FEATURE_ENABLED ใน render.yaml ของ backend
         // false = hold การสแกน (backend จะตอบ 423 ให้ทุก endpoint ของการสแกน)
         const SCAN_FEATURE_ENABLED = false;
